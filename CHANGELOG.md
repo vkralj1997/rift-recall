@@ -81,3 +81,11 @@
 - Added local username/profile without email.
 - Added locally stored statistics, score, streaks, token wallet, and shop themes.
 - Added a floating point/reward display rather than repeated popup windows.
+
+### V6 - Lore-first hub, Endless Quiz and animated splash atmosphere
+- Moved Lore Guess to the first game and added Easy, Medium and Hard endless difficulties.
+- Added a playable Endless Quiz with lore, ability, region and champion-stat questions, three lives and rising difficulty.
+- Reordered Skin Reveal, Ability Guess and Champion Classic; unfinished modes are Coming Soon.
+- Added slowly moving, semi-transparent random champion splash-art backgrounds.
+- Added a random skin splash reveal card after correct answers and quiz answers.
+- Reduced the main Skin Reveal image size and improved mobile scaling.

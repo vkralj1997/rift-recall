@@ -64,3 +64,6 @@ No setup, API key, external audio hosting, or server is required. Audio and curs
 - Maximum three notifications are visible at once; notifications are mobile responsive and honor Reduce Motion.
 - Achievement state, unlock time, and claimed reward are stored in the local profile and included in backup exports.
 - Fixed champion autocomplete remaining open after selection. It now closes on mouse/touch selection, keyboard selection, form submit, input blur, Escape, and clicks outside the answer area.
+
+### V6
+Lore Guess is now the main mode with Easy, Medium and Hard endless runs. Endless Quiz is playable with three lives and mixed question types. Random Data Dragon splash art animates in the background, and each solved champion receives a random skin reveal card.
