@@ -129,3 +129,8 @@
 - Added History API state for Home, Play and Result screens without reloading the application.
 - Removed the language flags, translation menu and Croatian/Serbian UI option.
 - The interface is English-only for now.
+
+### V6.8 - Header menu hover
+- Added a gold text highlight, subtle dark-gold background, underline animation and slight lift effect to Games, Shop, Profile and Settings.
+- Added the same visible styling for keyboard focus.
+- Reduced Motion disables the transition animation.
