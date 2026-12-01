@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="An endless community champion guessing game with ability, lore, title and stat clues.">
+  <meta name="theme-color" content="#07131f">
+  <title>Rift Recall - Endless Champion Quiz</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Rift Recall home"><span class="brand-mark">R</span><span>RIFT <b>RECALL</b></span></a>
+    <div class="top-actions"><button id="statsBtn" class="ghost">Statistics</button><button id="settingsBtn" class="ghost">Settings</button></div>
+  </header>
+
+  <main>
+    <section id="welcome" class="screen welcome">
+      <div class="hero-copy">
+        <p class="eyebrow">THE ENDLESS CHAMPION CHALLENGE</p>
+        <h1>How deep is your<br><span>League knowledge?</span></h1>
+        <p class="lede">Identify champions from ability names, partial spell descriptions, lore, titles, classes, resources, and stats. Every run is different.</p>
+        <div class="feature-row"><span>∞ Endless rounds</span><span>8 clue types</span><span>Local records</span></div>
+      </div>
+      <div class="start-card panel">
+        <h2>Start a run</h2>
+        <label for="mode">Game mode</label>
+        <select id="mode"><option value="mixed">Mixed Knowledge</option><option value="abilities">Abilities Only</option><option value="lore">Lore & Identity</option><option value="stats">Stats & Classes</option></select>
+        <label for="difficulty">Difficulty</label>
+        <div class="segmented" id="difficulty"><button data-value="normal" class="active">Normal</button><button data-value="hard">Hard</button><button data-value="expert">Expert</button></div>
+        <button id="startBtn" class="primary">Begin endless run</button>
+        <p class="small">No account required. Progress stays in this browser.</p>
+      </div>
+    </section>
+
+    <section id="game" class="screen hidden">
+      <div class="hud">
+        <div><small>SCORE</small><strong id="score">0</strong></div>
+        <div><small>STREAK</small><strong id="streak">0</strong></div>
+        <div><small>BEST</small><strong id="best">0</strong></div>
+        <div class="lives" aria-label="Remaining lives"><small>LIVES</small><strong id="lives">♥ ♥ ♥</strong></div>
+      </div>
+      <div class="game-layout">
+        <aside class="progress-card panel"><p class="eyebrow">CURRENT RUN</p><div class="ring"><span id="round">1</span><small>ROUND</small></div><p id="runDifficulty">NORMAL · MIXED</p><button id="quitBtn" class="ghost danger">End run</button></aside>
+        <article class="question-card panel">
+          <div class="question-head"><span id="clueType" class="pill">ABILITY NAME</span><span id="points">+100 points</span></div>
+          <p class="question-label">WHICH CHAMPION IS THIS?</p>
+          <h2 id="clue">Loading champion data...</h2>
+          <p id="subclue" class="subclue"></p>
+          <div id="hintBox" class="hint-box hidden"></div>
+          <form id="answerForm" autocomplete="off">
+            <div class="answer-wrap"><input id="answer" list="champions" placeholder="Type a champion name..." aria-label="Champion answer"><datalist id="champions"></datalist><button class="primary" type="submit">Lock in</button></div>
+          </form>
+          <div class="question-actions"><button id="hintBtn" class="ghost">Reveal hint <span id="hintCost">−25</span></button><button id="skipBtn" class="ghost">Skip −1 life</button></div>
+          <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="results" class="screen hidden results">
+      <div class="panel result-card"><p class="eyebrow">RUN COMPLETE</p><h1 id="resultTitle">Good run!</h1><div class="result-score"><span id="finalScore">0</span><small>POINTS</small></div><div class="result-grid"><div><b id="finalRounds">0</b><span>Rounds</span></div><div><b id="finalBestStreak">0</b><span>Best streak</span></div><div><b id="finalAccuracy">0%</b><span>Accuracy</span></div></div><button id="againBtn" class="primary">Play again</button><button id="homeBtn" class="ghost">Back to home</button></div>
+    </section>
+  </main>
+
+  <dialog id="modal"><div class="modal-head"><h2 id="modalTitle">Statistics</h2><button id="closeModal" class="icon-btn" aria-label="Close">×</button></div><div id="modalBody"></div></dialog>
+
+  <footer><span>Community-made knowledge game.</span><span id="patch">Loading Data Dragon...</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
