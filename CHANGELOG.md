@@ -147,3 +147,9 @@
 - Removed the extra random champion skin card from Skin Reveal after the champion is guessed.
 - Removed the now-useless hint button from the exact-skin bonus step, keeping the input and Next flow close together.
 - Skin autocomplete now keeps only one standard parent skin label and never offers chroma variants as separate answers.
+
+### V6.11 - Fair Skin Reveal pool
+- Removed esports and team skin lines from Skin Reveal and exact-skin autocomplete, including T1/SKT, SSG, DRX, DWG/DAMWON, FPX, iG, EDG, Fnatic, G2, RNG and TPA.
+- Removed generic competitive lines such as Worlds, Championship, Conqueror, Challenger, Victorious and MSI from the playable skin pool.
+- Added a maintainable denylist hook for non-team splash arts where other champions dominate the image.
+- Both the random round selector and bonus suggestions use the same filtered skin pool.

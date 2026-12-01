@@ -50,12 +50,37 @@ function normalizeSkinName(value){
   return norm(cleanChromaName(value));
 }
 
+const ESPORTS_SKIN_PATTERNS=[
+  /\bT1\b/i,/\bSKT(?:\s*T1)?\b/i,/\bSSG\b/i,/Samsung White/i,/Samsung Galaxy/i,
+  /\bDRX\b/i,/\bDWG\b/i,/DAMWON/i,/\bFPX\b/i,/FunPlus Phoenix/i,
+  /Invictus Gaming/i,/\biG\b/i,/\bEDG\b/i,/Edward Gaming/i,/\bFnatic\b/i,
+  /\bG2\b/i,/Royal Never Give Up/i,/\bRNG\b/i,/Taipei Assassins/i,/\bTPA\b/i,
+  /Worlds?\s*20\d{2}/i,/World Championship/i,/Championship/i,/Conqueror/i,
+  /Challenger/i,/Victorious/i,/MSI/i
+];
+
+// Ručno održavana denylista za splash artove na kojima drugi championi jasno
+// dominiraju kadrom. Ključ je ChampionId, a vrijednosti su brojevi skinova.
+// Lista je namjerno konzervativna; novi problematični splash može se lako dodati.
+const MULTI_CHAMPION_SPLASH_DENYLIST={
+  Xayah:[],Rakan:[]
+};
+
+function hasCrowdedSplash(detailData,skin){
+  return (MULTI_CHAMPION_SPLASH_DENYLIST[detailData.id]||[]).includes(skin.num);
+}
+
+function isEsportsSkin(skin){
+  const name=displaySkinName(skin);
+  return ESPORTS_SKIN_PATTERNS.some(pattern=>pattern.test(name));
+}
+
 function playableSkins(detailData){
   const seen=new Set();
   return (detailData.skins||[]).filter(skin=>{
     const name=displaySkinName(skin);
     const key=norm(name);
-    if(!key||seen.has(key))return false;
+    if(isEsportsSkin(skin)||hasCrowdedSplash(detailData,skin)||!key||seen.has(key))return false;
     // Data Dragonov "chromas" flag znači da osnovni skin ima chroma varijante,
     // ali sam zapis je i dalje standardni parent skin te ga zadržavamo samo jednom.
     seen.add(key);
