@@ -153,3 +153,15 @@
 - Removed generic competitive lines such as Worlds, Championship, Conqueror, Challenger, Victorious and MSI from the playable skin pool.
 - Added a maintainable denylist hook for non-team splash arts where other champions dominate the image.
 - Both the random round selector and bonus suggestions use the same filtered skin pool.
+
+### V6.12 - Inline hints
+- Moved revealed hints from the right-side Run Status message to a highlighted panel directly below the champion answer field.
+- Added a bright HINT badge and bold yellow hint content so players immediately notice the clue.
+- The no-hints message now appears in the same inline location with a direct Shop instruction.
+- Run Status only confirms that the hint was revealed below the answer box.
+
+### V6.13 - Known Bugs panel
+- Added a small fixed Known Bugs panel on the left side of the site.
+- Listed the current team-skin guessing issue and Champion Guess hint placement issue.
+- Added minimize/expand controls and retained the selected state in localStorage.
+- On smaller screens the panel moves to the lower-left corner to avoid blocking gameplay.
