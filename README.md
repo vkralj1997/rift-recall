@@ -57,3 +57,10 @@ Because GitHub Pages is a public static site, the signing secret is present in c
 - Music automatically ducks to 25% of its selected volume when the tab is hidden.
 
 No setup, API key, external audio hosting, or server is required. Audio and cursor assets are bundled in `assets/`.
+
+## V5.5 achievements and autocomplete fix
+- Added 24 one-time achievements covering total correct answers, first attempts, answers under 10/5/3 seconds, streaks, Classic, Skin Reveal, Ability Guess, Lore Guess, and levels.
+- Achievement unlocks show a small bottom-right notification for about five seconds with the token reward.
+- Maximum three notifications are visible at once; notifications are mobile responsive and honor Reduce Motion.
+- Achievement state, unlock time, and claimed reward are stored in the local profile and included in backup exports.
+- Fixed champion autocomplete remaining open after selection. It now closes on mouse/touch selection, keyboard selection, form submit, input blur, Escape, and clicks outside the answer area.

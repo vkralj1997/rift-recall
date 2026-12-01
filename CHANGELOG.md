@@ -1,6 +1,83 @@
-# V2 changes
-- Combo multiplier up to 3x
-- Champion image, name and title reveal after each answer
-- Daily Challenge mode and daily best
-- Five local achievements
-- Stronger correct and wrong visual feedback
+# Rift Recall Changelog
+
+## V5.5 - Achievements and autocomplete fix
+- Added 24 one-time achievements for total correct answers, instant guesses, answers under 10/5/3 seconds, streaks, Champion Classic, Skin Reveal, Ability Guess, Lore Guess, and profile levels.
+- Added small bottom-right achievement notifications with descriptions and token rewards.
+- Notifications disappear automatically, show up to three at once, work on mobile, and respect Reduce Motion.
+- Achievement unlock state, timestamp, and claimed reward are retained in the local profile and included in profile backups.
+- Fixed champion autocomplete staying open after selection. It now closes after mouse/touch selection, keyboard selection, form submit, input blur, Escape, and clicks outside the answer area.
+
+## V5.4 - Atmosphere, cursors, and accessibility
+- Added an original low-volume fantasy ambient loop with Music On/Off.
+- Added music volume control with an 8% default.
+- Added synthesized sound effects for correct answers, wrong answers, and level-up events.
+- Added separate Effects On/Off and volume control with a 25% default.
+- Added original Modern Crystal, Legacy Gauntlet, and System cursor choices.
+- Custom cursors disable automatically on touch devices.
+- Added Reduce Motion and Focus Mode.
+- Music volume automatically lowers while the browser tab is hidden.
+- Audio and cursor preferences are stored in the local profile and transferred with profile export/import.
+
+## V5.3 - Local profile backup
+- Added Export Profile and Import Profile to the Profile window.
+- Export creates a `.rrprofile` file containing profile name, level, XP, tokens, hints, statistics, achievements, designs, redeemed coupons, Daily Chest state, and settings.
+- Added HMAC-SHA-256 integrity verification using the browser Web Crypto API.
+- Added import validation for malformed files, impossible levels/XP, negative values, wins greater than games, and correct answers greater than total answers.
+- Import shows a comparison before replacing the current profile.
+- The current profile is automatically retained in `rrV4-before-import` before replacement.
+- This protects against casual editing. Fully cheat-resistant profiles still require a backend such as Supabase Edge Functions or Cloudflare Workers.
+
+## V5.2 - Mobile UI, autocomplete, and coupons
+- Increased base font size and improved line spacing, input sizing, button sizing, and modal readability.
+- Added responsive layouts for 720 px and 380 px screens.
+- Improved mobile navigation, game cards, shop, statistics, skin reveal, floating status, and horizontally scrollable Champion Classic comparisons.
+- Replaced the browser datalist with starts-with autocomplete. Typing `V` only shows champion names beginning with V.
+- Limited autocomplete to 12 results and added mouse, touch, Arrow Up/Down, Enter, and Escape support.
+- Added Rift Shop coupon redemption.
+- Added coupon `Void2027`, granting 20,000 shop tokens once per local browser profile.
+
+## V5.1 - Champion search
+- Added custom champion autocomplete using prefix matching rather than matching any part of the name.
+- Improved suggestion readability and keyboard navigation.
+
+## V5 - Progression and Lore Guess
+- Added Short Lore Guess in Single and Endless modes.
+- Lore clues progressively reveal region, class, most-played lane, first letter, and name length.
+- Added XP and profile levels.
+- Correct main answers award 10 XP; optional bonuses and first-try Lore bonuses award 5 XP.
+- XP requirement starts at 100 and increases by 25 XP per level.
+- Every level awards one free hint and an increasing token reward: `5 + new level x 2`.
+- Added a Daily Chest with token or hint rewards.
+- Added the first achievement framework and achievement rewards.
+- Higher or Lower and the old Endless Quiz were marked Coming Soon and disabled.
+- Fixed the hint count to update immediately after purchase, and disabled hint use at zero.
+
+## V4.3 - Champion region and lane data
+- Added bundled `champion-extra.json` for stable region and primary-lane values.
+- Removed the fragile runtime position-data scrape that caused Most Played Lane to show Unknown.
+- Corrected Ashe to Freljord / Bottom.
+- Added deterministic lane fallback for future champions.
+
+## V4.2 - Token economy and shop
+- Correct main guesses award exactly 2 tokens.
+- Correct optional skin or ability identification awards 1 extra token.
+- Separated game score from shop tokens.
+- Added purchasable hints for 25 tokens.
+- Added Spirit Blossom design for 500 tokens.
+- Added Dark Star design for 3,000 tokens.
+- Added Mythic Gold design for 10,000 tokens.
+- Purchased designs are permanent for the local browser profile.
+
+## V4.1 - Floating status panel
+- Added a floating Run Status panel that follows the player while scrolling.
+- Panel displays mode, score, streak, round, level, XP, wallet balance, and latest reward.
+- Added minimize/restore behavior and a compact mobile layout.
+
+## V4 - Game hub and local profile
+- Added Champion Classic standard and endless modes.
+- Added region and most-played lane fields to Champion Classic.
+- Added Skin Reveal with optional exact-skin bonus.
+- Added Ability Guess single and endless modes with random rotation, mirroring, grayscale, staged reveals, and optional Passive/Q/W/E/R identification.
+- Added local username/profile without email.
+- Added locally stored statistics, score, streaks, token wallet, and shop themes.
+- Added a floating point/reward display rather than repeated popup windows.
