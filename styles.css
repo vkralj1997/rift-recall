@@ -56,3 +56,8 @@ body:before{background:linear-gradient(180deg,rgba(3,13,20,.50),rgba(4,16,24,.82
 .skin-bonus-result{min-height:28px;margin-top:12px;font-weight:900;color:#fff3a8}
 .choices button.correct-skin{background:#2ea86b!important;color:#fff!important;border-color:#76ffc0!important}
 .choices button.wrong-skin{background:#a83c46!important;color:#fff!important;border-color:#ff9da5!important}
+
+/* V6.5 - upisivanje naziva skina i manji početni izrez */
+.skin-name-bonus{max-width:760px;margin:18px auto;text-align:center}
+.skin-name-bonus .answer{margin-bottom:10px}
+#skipSkinBonus{margin-top:8px;background:transparent;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:9px 16px}

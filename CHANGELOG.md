@@ -110,3 +110,9 @@
 - Wrong champion guesses gradually zoom out to reveal more of the image.
 - After guessing the champion, players can identify the exact skin for +1 bonus token and 150 score.
 - Skin bonus feedback now shows the correct answer and waits for the player to press Next.
+
+### V6.5 - Typed skin bonus and no chromas
+- Replaced the skin-bonus choice buttons with a searchable skin-name input.
+- Added prefix autocomplete with Tab, Shift+Tab, arrow keys and Enter selection.
+- Increased the initial Skin Reveal zoom from 2.45x to 3.25x so less of the splash is visible at the start.
+- Filtered every skin entry containing Chroma/Chromas from round selection, suggestions and displayed answers.
