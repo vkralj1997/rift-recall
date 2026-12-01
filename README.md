@@ -47,3 +47,13 @@ Upload all files to the GitHub repository root. GitHub Pages should deploy from 
 
 ### Security limitation
 Because GitHub Pages is a public static site, the signing secret is present in client JavaScript. This reliably detects casual file editing but cannot stop a technically skilled user who reverse-engineers the application. Fully cheat-resistant profiles require server-side storage/signing such as Supabase Edge Functions, Cloudflare Workers, or another backend.
+
+## V5.4 atmosphere and accessibility
+- Added an original 64-second ambient background loop, default volume 8%, with Music On/Off and volume control.
+- Added lightweight synthesized sound effects for correct, wrong, and level-up events with separate volume controls.
+- Added original Modern crystal and Legacy gauntlet cursor choices, plus System cursor. Custom cursors disable on touch devices.
+- Added Reduce Motion and Focus Mode.
+- Settings persist in the existing local profile and are included in profile exports.
+- Music automatically ducks to 25% of its selected volume when the tab is hidden.
+
+No setup, API key, external audio hosting, or server is required. Audio and cursor assets are bundled in `assets/`.
