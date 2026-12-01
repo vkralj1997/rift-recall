@@ -1,8 +1,327 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rift Recall V6</title><link rel="stylesheet" href="styles.css"></head><body><div id="splashBackground" aria-hidden="true"><div class="bg-splash a"></div><div class="bg-splash b"></div></div><header><button class="brand" data-home>RIFT <b>RECALL</b></button><nav><button data-home>Games</button><button id="shopBtn">Shop</button><button id="statsBtn">Profile</button><button id="settingsBtn">Settings</button></nav><div class="wallet">✦ <b id="wallet">0</b></div></header><aside id="floatingStatus" class="floating-status hidden"><div class="status-head"><small>RUN STATUS</small><button id="statusToggle" type="button">−</button></div><div class="status-content"><div class="status-row"><span>Mode</span><b id="statusMode">-</b></div><div class="status-row"><span>Score</span><b id="statusScore">0</b></div><div class="status-row"><span>Streak</span><b id="statusStreak">0</b></div><div class="status-row"><span>Round</span><b id="statusRound">0</b></div><div class="status-row"><span>Level</span><b id="statusLevel">1</b></div><div class="xp-track"><i id="statusXpBar"></i></div><div class="status-row"><span>XP</span><b id="statusXp">0 / 100</b></div><div class="status-row"><span>Wallet</span><b id="statusWallet">0 ✦</b></div><span id="statusGain">Ready</span></div></aside><main><section id="home" class="page"><div class="hero"><p>LEAGUE KNOWLEDGE ARCADE</p><h1>Guess smarter.<br><em>Build your profile.</em></h1><div id="profileBox"></div></div><div class="grid">
-<article class="featured"><i>01</i><h2>Lore Guess</h2><p>Guess a champion from official lore. Choose a difficulty and keep playing in Endless.</p><div class="difficulty"><button data-mode="loreEasy">Easy</button><button data-mode="loreMedium">Medium</button><button data-mode="loreHard">Hard</button></div></article>
-<article><i>02</i><h2>Skin Reveal</h2><p>Guess the champion from a cropped skin splash, then identify the exact skin for a bonus.</p><button data-mode="skin">Play</button></article>
-<article><i>03</i><h2>Ability Guess</h2><p>Rotation, mirroring and grayscale clues. Guess the champion and optional ability.</p><div><button data-mode="ability">Single</button><button data-mode="abilityEndless">Endless</button></div></article>
-<article><i>04</i><h2>Endless Quiz</h2><p>A survival mix of lore, abilities, regions and champion stats. Three lives, rising difficulty.</p><button data-mode="endlessQuiz">Start Run</button></article>
-<article><i>05</i><h2>Champion Classic</h2><p>Compare region, lane, class, resource, range and stats to find the hidden champion.</p><div><button data-mode="classic">10 Guess</button><button data-mode="classicEndless">Endless</button></div></article>
-<article class="coming"><i>06</i><h2>Higher or Lower</h2><p>Being rebuilt with a better gameplay loop.</p><button disabled>Coming Soon</button></article>
-<article class="coming"><i>07</i><h2>Daily Challenge</h2><p>A new daily run is being designed.</p><button disabled>Coming Soon</button></article></div></section><section id="play" class="page hidden"><div class="playhead"><button data-home>← Games</button><div class="side-score"><small>RUN SCORE</small><strong id="score">0</strong><span id="gain">Ready</span></div></div><div id="game"></div></section><section id="result" class="page hidden"><div class="result"><p>RUN COMPLETE</p><h1 id="resultTitle">Well played</h1><strong id="resultScore">0</strong><div id="resultMeta"></div><button id="again">Play again</button><button data-home>Back to games</button></div></section></main><dialog id="modal"><header><h2 id="modalTitle"></h2><button id="close">×</button></header><div id="modalBody"></div></dialog><datalist id="champions"></datalist><footer>Community-made. Not endorsed by Riot Games. Riot Games and associated properties are trademarks of Riot Games, Inc.</footer><audio id="ambientAudio" src="rift-ambient.wav" loop preload="none"></audio><script src="app.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8">
+  <meta content="width=device-width,initial-scale=1" name="viewport">
+  <title>
+   Rift Recall V6
+  </title>
+  <link href="styles.css" rel="stylesheet">
+ </head>
+ <body>
+  <div aria-hidden="true" id="splashBackground">
+   <div class="bg-splash a">
+   </div>
+   <div class="bg-splash b">
+   </div>
+  </div>
+  <header>
+   <button class="brand" data-home>
+    RIFT
+    <b>
+     RECALL
+    </b>
+   </button>
+   <div aria-label="Language / Jezik" class="language-menu">
+    <button aria-label="English" class="lang-button" data-lang="en" title="English" type="button">
+     🇬🇧
+    </button>
+    <button aria-label="Hrvatski / Srpski" class="lang-button" data-lang="hr" title="Hrvatski / Srpski" type="button">
+     🇭🇷
+    </button>
+   </div>
+   <nav>
+    <button data-home>
+     Games
+    </button>
+    <button id="shopBtn">
+     Shop
+    </button>
+    <button id="statsBtn">
+     Profile
+    </button>
+    <button id="settingsBtn">
+     Settings
+    </button>
+   </nav>
+   <div class="wallet">
+    ✦
+    <b id="wallet">
+     0
+    </b>
+   </div>
+  </header>
+  <aside class="floating-status hidden" id="floatingStatus">
+   <div class="status-head">
+    <small>
+     RUN STATUS
+    </small>
+    <button id="statusToggle" type="button">
+     &minus;
+    </button>
+   </div>
+   <div class="status-content">
+    <div class="status-row">
+     <span>
+      Mode
+     </span>
+     <b id="statusMode">
+      -
+     </b>
+    </div>
+    <div class="status-row">
+     <span>
+      Score
+     </span>
+     <b id="statusScore">
+      0
+     </b>
+    </div>
+    <div class="status-row">
+     <span>
+      Streak
+     </span>
+     <b id="statusStreak">
+      0
+     </b>
+    </div>
+    <div class="status-row">
+     <span>
+      Round
+     </span>
+     <b id="statusRound">
+      0
+     </b>
+    </div>
+    <div class="status-row">
+     <span>
+      Level
+     </span>
+     <b id="statusLevel">
+      1
+     </b>
+    </div>
+    <div class="xp-track">
+     <i id="statusXpBar">
+     </i>
+    </div>
+    <div class="status-row">
+     <span>
+      XP
+     </span>
+     <b id="statusXp">
+      0 / 100
+     </b>
+    </div>
+    <div class="status-row">
+     <span>
+      Wallet
+     </span>
+     <b id="statusWallet">
+      0 ✦
+     </b>
+    </div>
+    <span id="statusGain">
+     Ready
+    </span>
+   </div>
+  </aside>
+  <main>
+   <section class="page" id="home">
+    <div class="hero">
+     <p>
+      LEAGUE KNOWLEDGE ARCADE
+     </p>
+     <h1>
+      Guess smarter.
+      <br>
+      <em>
+       Build your profile.
+      </em>
+     </h1>
+     <div id="profileBox">
+     </div>
+    </div>
+    <div class="grid">
+     <article class="featured">
+      <i>
+       01
+      </i>
+      <h2>
+       Lore Guess
+      </h2>
+      <p>
+       Guess a champion from official lore. Choose a difficulty and keep playing in Endless.
+      </p>
+      <div class="difficulty">
+       <button data-mode="loreEasy">
+        Easy
+       </button>
+       <button data-mode="loreMedium">
+        Medium
+       </button>
+       <button data-mode="loreHard">
+        Hard
+       </button>
+      </div>
+     </article>
+     <article>
+      <i>
+       02
+      </i>
+      <h2>
+       Skin Reveal
+      </h2>
+      <p>
+       Guess the champion from a cropped skin splash, then identify the exact skin for a bonus.
+      </p>
+      <button data-mode="skin">
+       Play
+      </button>
+     </article>
+     <article>
+      <i>
+       03
+      </i>
+      <h2>
+       Ability Guess
+      </h2>
+      <p>
+       Rotation, mirroring and grayscale clues. Guess the champion and optional ability.
+      </p>
+      <div>
+       <button data-mode="ability">
+        Single
+       </button>
+       <button data-mode="abilityEndless">
+        Endless
+       </button>
+      </div>
+     </article>
+     <article>
+      <i>
+       04
+      </i>
+      <h2>
+       Endless Quiz
+      </h2>
+      <p>
+       A survival mix of lore, abilities, regions and champion stats. Three lives, rising difficulty.
+      </p>
+      <button data-mode="endlessQuiz">
+       Start Run
+      </button>
+     </article>
+     <article>
+      <i>
+       05
+      </i>
+      <h2>
+       Champion Classic
+      </h2>
+      <p>
+       Compare region, lane, class, resource, range and stats to find the hidden champion.
+      </p>
+      <div>
+       <button data-mode="classic">
+        10 Guess
+       </button>
+       <button data-mode="classicEndless">
+        Endless
+       </button>
+      </div>
+     </article>
+     <article class="coming">
+      <i>
+       06
+      </i>
+      <h2>
+       Higher or Lower
+      </h2>
+      <p>
+       Being rebuilt with a better gameplay loop.
+      </p>
+      <button disabled>
+       Coming Soon
+      </button>
+     </article>
+     <article class="coming">
+      <i>
+       07
+      </i>
+      <h2>
+       Daily Challenge
+      </h2>
+      <p>
+       A new daily run is being designed.
+      </p>
+      <button disabled>
+       Coming Soon
+      </button>
+     </article>
+    </div>
+   </section>
+   <section class="page hidden" id="play">
+    <div class="playhead">
+     <button data-home>
+      &larr; Games
+     </button>
+     <div class="side-score">
+      <small>
+       RUN SCORE
+      </small>
+      <strong id="score">
+       0
+      </strong>
+      <span id="gain">
+       Ready
+      </span>
+     </div>
+    </div>
+    <div id="game">
+    </div>
+   </section>
+   <section class="page hidden" id="result">
+    <div class="result">
+     <p>
+      RUN COMPLETE
+     </p>
+     <h1 id="resultTitle">
+      Well played
+     </h1>
+     <strong id="resultScore">
+      0
+     </strong>
+     <div id="resultMeta">
+     </div>
+     <button id="again">
+      Play again
+     </button>
+     <button data-home>
+      Back to games
+     </button>
+    </div>
+   </section>
+  </main>
+  <dialog id="modal">
+   <header>
+    <h2 id="modalTitle">
+    </h2>
+    <button id="close">
+     &times;
+    </button>
+   </header>
+   <div id="modalBody">
+   </div>
+  </dialog>
+  <datalist id="champions">
+  </datalist>
+  <footer>
+   Community-made. Not endorsed by Riot Games. Riot Games and associated properties are trademarks of Riot Games, Inc.
+  </footer>
+  <audio id="ambientAudio" loop preload="none" src="rift-ambient.wav">
+  </audio>
+  <script src="app.js">
+  </script>
+ </body>
+</html>

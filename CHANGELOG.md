@@ -98,3 +98,9 @@
 ### V6.2 - Stronger revealed-clue contrast
 - Revealed Lore clues now receive a dedicated class and explicit bold markup.
 - Added a bright CLUE REVEALED badge, yellow bold clue text, teal border and stronger contrast.
+
+### V6.3 - Languages, keyboard selection and readable source
+- Added English and Croatian/Serbian Latin language selection beside the Rift Recall logo.
+- Added Tab and Shift+Tab navigation through champion autocomplete suggestions; Enter confirms and submits the highlighted answer.
+- Increased animated splash-art background visibility while preserving foreground contrast.
+- Reformatted HTML and added Croatian source comments around the main application sections.
