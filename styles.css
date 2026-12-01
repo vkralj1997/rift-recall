@@ -102,3 +102,46 @@ header nav button:active{
 @media (prefers-reduced-motion:reduce){
   header nav button,header nav button::after{transition:none}
 }
+
+/* V6.9 - hover/focus efekti za gumbe unutar kartica igara */
+.grid article button:not(:disabled){
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  transition:color .2s ease,border-color .2s ease,background-color .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.grid article button:not(:disabled)::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(120deg,transparent 15%,rgba(255,244,190,.34) 48%,transparent 80%);
+  transform:translateX(-125%);
+  transition:transform .42s ease;
+}
+.grid article button:not(:disabled):hover,
+.grid article button:not(:disabled):focus-visible{
+  color:#07141d;
+  border-color:#ffe39a;
+  background:linear-gradient(135deg,#efc968,#b98229);
+  box-shadow:0 0 0 1px rgba(255,227,154,.25),0 8px 24px rgba(208,162,71,.28);
+  transform:translateY(-2px) scale(1.025);
+}
+.grid article button:not(:disabled):hover::before,
+.grid article button:not(:disabled):focus-visible::before{
+  transform:translateX(125%);
+}
+.grid article button:not(:disabled):active{
+  transform:translateY(0) scale(.99);
+  box-shadow:0 3px 10px rgba(208,162,71,.2);
+}
+.grid article button:disabled{
+  cursor:not-allowed;
+  opacity:.58;
+}
+@media (prefers-reduced-motion:reduce){
+  .grid article button:not(:disabled),
+  .grid article button:not(:disabled)::before{transition:none}
+  .grid article button:not(:disabled):hover,
+  .grid article button:not(:disabled):focus-visible{transform:none}
+}

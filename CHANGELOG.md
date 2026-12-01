@@ -134,3 +134,9 @@
 - Added a gold text highlight, subtle dark-gold background, underline animation and slight lift effect to Games, Shop, Profile and Settings.
 - Added the same visible styling for keyboard focus.
 - Reduced Motion disables the transition animation.
+
+### V6.9 - Game button hover effects
+- Added animated gold hover and keyboard-focus effects to Easy, Medium, Hard, Play, Single, Endless, Start Run and Champion Classic buttons.
+- Added a subtle light sweep, glow and lift effect without changing layout.
+- Disabled Coming Soon buttons remain muted and do not animate.
+- Reduced Motion disables movement and transitions.
