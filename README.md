@@ -36,3 +36,14 @@ Upload all files to the GitHub repository root. GitHub Pages should deploy from 
 - Added responsive layouts for 720 px and 380 px screens, touch-friendly controls, mobile navigation, compact floating status, and scrollable comparison rows.
 - Champion autocomplete now only shows names beginning with the typed text, limited to 12 results.
 - Added Rift Shop coupon redemption. `Void2027` awards 20,000 shop tokens once per local browser profile. Coupon matching is case-insensitive.
+
+## V5.3 local profile backup
+- Profile window now includes Export Profile and Import Profile.
+- Export downloads a `.rrprofile` file containing the complete local profile.
+- Backup content is protected with an HMAC-SHA-256 integrity signature through the browser Web Crypto API.
+- Imports reject edited files, malformed values, impossible statistics, unsupported formats, and duplicate/invalid structures.
+- Import previews current versus imported level, tokens, and hints before replacement.
+- The current local profile is automatically saved in `rrV4-before-import` before replacement.
+
+### Security limitation
+Because GitHub Pages is a public static site, the signing secret is present in client JavaScript. This reliably detects casual file editing but cannot stop a technically skilled user who reverse-engineers the application. Fully cheat-resistant profiles require server-side storage/signing such as Supabase Edge Functions, Cloudflare Workers, or another backend.
