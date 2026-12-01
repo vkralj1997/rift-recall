@@ -104,3 +104,9 @@
 - Added Tab and Shift+Tab navigation through champion autocomplete suggestions; Enter confirms and submits the highlighted answer.
 - Increased animated splash-art background visibility while preserving foreground contrast.
 - Reformatted HTML and added Croatian source comments around the main application sections.
+
+### V6.4 - Skin crop and exact-skin bonus
+- Replaced the heavy Skin Reveal blur with a clear, randomly positioned crop of the splash art.
+- Wrong champion guesses gradually zoom out to reveal more of the image.
+- After guessing the champion, players can identify the exact skin for +1 bonus token and 150 score.
+- Skin bonus feedback now shows the correct answer and waits for the player to press Next.
