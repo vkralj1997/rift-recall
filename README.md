@@ -1,19 +1,16 @@
-# Rift Recall V3
-A GitHub Pages-ready League of Legends guessing hub.
+# Rift Recall V4
+GitHub Pages-ready LoL guessing arcade.
 
-## Games
-- Champion Classic: Spotle-style attribute comparison in 10 guesses
-- Skin Reveal: progressive zoom and blur reveal using Data Dragon skin splash art
-- Ability Guess: spell name, icon and description clues
-- Higher or Lower: compare live base champion statistics
-- Endless Quiz: lore, ability, passive, title, class and resource clues
-- Daily Mix: one local five-game seeded challenge per day
+## New in V4
+- Champion Classic includes Region and Most Played Lane; no Difficulty.
+- Classic has standard 10-guess and endless modes.
+- Ability Guess has single and endless modes, random ±90°/180° rotation, optional mirror, grayscale reveal sequence, and optional spell bonus.
+- Skin Reveal awards optional exact-skin bonus after champion identification.
+- Points remain in the side score panel instead of repeated popup windows.
+- Local username/profile without email, plus browser-local stats.
+- Rift Shop with permanent themes and stored helper tokens.
+- Existing Higher/Lower and Endless Quiz included.
 
-## Features
-Responsive layout, local statistics, achievements, scores, streaks, live Data Dragon champion data and no backend requirement.
+Most-played lane is loaded from CommunityDragon champion position play-rate data. If unavailable, the game displays Unknown instead of guessing. Region is derived from available champion biography metadata and may show Runeterra when no specific region is found.
 
-## Publish
-Upload `index.html`, `styles.css`, `app.js`, and this README to the root of your GitHub repository. GitHub Pages should deploy from `main` and `/(root)`.
-
-## Riot notice
-Rift Recall isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
+Upload all files to the GitHub repository root. GitHub Pages should deploy from `main` and `/(root)`.
