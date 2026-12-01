@@ -165,3 +165,9 @@
 - Listed the current team-skin guessing issue and Champion Guess hint placement issue.
 - Added minimize/expand controls and retained the selected state in localStorage.
 - On smaller screens the panel moves to the lower-left corner to avoid blocking gameplay.
+
+### V6.14 - Remove chroma suggestions and unrelated reveal cards
+- Skin autocomplete now strips chroma color suffixes such as Amethyst, Catseye, Emerald and Obsidian from parent skin names.
+- Suggestions are deduplicated after chroma suffix removal, so Astronaut Singed appears only once.
+- Removed random champion/skin reveal cards from Lore, Ability, Champion Classic and Endless Quiz.
+- Skin Reveal keeps only the actual round splash image and exact-skin input; no unrelated random skin card is appended.
