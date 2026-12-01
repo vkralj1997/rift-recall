@@ -21,12 +21,12 @@
         <p class="eyebrow">THE ENDLESS CHAMPION CHALLENGE</p>
         <h1>How deep is your<br><span>League knowledge?</span></h1>
         <p class="lede">Identify champions from ability names, partial spell descriptions, lore, titles, classes, resources, and stats. Every run is different.</p>
-        <div class="feature-row"><span>∞ Endless rounds</span><span>8 clue types</span><span>Local records</span></div>
+        <div class="feature-row"><span>∞ Endless rounds</span><span>8 clue types</span><span>Combo bonuses</span><span>Achievements</span></div>
       </div>
       <div class="start-card panel">
         <h2>Start a run</h2>
         <label for="mode">Game mode</label>
-        <select id="mode"><option value="mixed">Mixed Knowledge</option><option value="abilities">Abilities Only</option><option value="lore">Lore & Identity</option><option value="stats">Stats & Classes</option></select>
+        <select id="mode"><option value="mixed">Mixed Knowledge</option><option value="abilities">Abilities Only</option><option value="lore">Lore & Identity</option><option value="stats">Stats & Classes</option><option value="daily">Daily Challenge</option></select>
         <label for="difficulty">Difficulty</label>
         <div class="segmented" id="difficulty"><button data-value="normal" class="active">Normal</button><button data-value="hard">Hard</button><button data-value="expert">Expert</button></div>
         <button id="startBtn" class="primary">Begin endless run</button>
@@ -38,7 +38,7 @@
       <div class="hud">
         <div><small>SCORE</small><strong id="score">0</strong></div>
         <div><small>STREAK</small><strong id="streak">0</strong></div>
-        <div><small>BEST</small><strong id="best">0</strong></div>
+        <div><small>COMBO</small><strong id="combo">×1</strong></div>
         <div class="lives" aria-label="Remaining lives"><small>LIVES</small><strong id="lives">♥ ♥ ♥</strong></div>
       </div>
       <div class="game-layout">
@@ -53,13 +53,13 @@
             <div class="answer-wrap"><input id="answer" list="champions" placeholder="Type a champion name..." aria-label="Champion answer"><datalist id="champions"></datalist><button class="primary" type="submit">Lock in</button></div>
           </form>
           <div class="question-actions"><button id="hintBtn" class="ghost">Reveal hint <span id="hintCost">−25</span></button><button id="skipBtn" class="ghost">Skip −1 life</button></div>
-          <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+          <div id="feedback" class="feedback hidden" aria-live="polite"></div><div id="reveal" class="reveal hidden"><img id="revealImg" alt="Champion portrait"><div><small>THE CHAMPION WAS</small><strong id="revealName"></strong><span id="revealTitle"></span></div></div>
         </article>
       </div>
     </section>
 
     <section id="results" class="screen hidden results">
-      <div class="panel result-card"><p class="eyebrow">RUN COMPLETE</p><h1 id="resultTitle">Good run!</h1><div class="result-score"><span id="finalScore">0</span><small>POINTS</small></div><div class="result-grid"><div><b id="finalRounds">0</b><span>Rounds</span></div><div><b id="finalBestStreak">0</b><span>Best streak</span></div><div><b id="finalAccuracy">0%</b><span>Accuracy</span></div></div><button id="againBtn" class="primary">Play again</button><button id="homeBtn" class="ghost">Back to home</button></div>
+      <div class="panel result-card"><p class="eyebrow">RUN COMPLETE</p><h1 id="resultTitle">Good run!</h1><div class="result-score"><span id="finalScore">0</span><small>POINTS</small></div><div class="result-grid"><div><b id="finalRounds">0</b><span>Rounds</span></div><div><b id="finalBestStreak">0</b><span>Best streak</span></div><div><b id="finalAccuracy">0%</b><span>Accuracy</span></div></div><div id="newBadges" class="new-badges"></div><button id="againBtn" class="primary">Play again</button><button id="homeBtn" class="ghost">Back to home</button></div>
     </section>
   </main>
 
