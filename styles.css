@@ -27,3 +27,9 @@ body.cursor-modern,body.cursor-modern *{cursor:url("assets/cursors/modern.png") 
 
 /* V6.1 visible clues, image fallback and manual progression */
 #loreClue,.panel .sub.clue-revealed{color:#7df3d0!important;font-weight:800!important;background:rgba(22,92,78,.28);border:1px solid rgba(125,243,208,.42);border-radius:8px;padding:12px 14px;text-shadow:0 1px 8px #000}.v6-next{display:flex;justify-content:center;margin:20px auto 4px}.v6-next button{min-width:180px;padding:13px 22px;border:1px solid #e0b75e;background:linear-gradient(135deg,#d9aa4d,#a97822);color:#07141d;font-weight:900;border-radius:7px}.image-unavailable{display:none!important}.image-fallback{min-height:180px;display:grid;place-items:center;background:linear-gradient(135deg,#102b3a,#071722)}.image-fallback:after{content:'Splash art temporarily unavailable';color:var(--mut);font-weight:700}.answer-reveal img{background:#071722}
+
+/* V6.2 unmistakable revealed clue styling */
+#loreClue.clue-revealed{display:block!important;color:#ffffff!important;font-weight:900!important;font-size:1.08rem!important;background:linear-gradient(90deg,rgba(0,122,105,.72),rgba(8,68,85,.72))!important;border:2px solid #65ffd7!important;box-shadow:0 0 18px rgba(101,255,215,.22)!important}
+#loreClue.clue-revealed strong{display:inline-block;color:#07141d!important;background:#65ffd7;padding:3px 7px;margin-right:6px;border-radius:4px;font-weight:1000!important;letter-spacing:.06em}
+#loreClue.clue-revealed b{color:#fff3a8!important;font-weight:1000!important}
+#loreClue.clue-revealed span{color:#d8fff6!important;font-weight:800!important}

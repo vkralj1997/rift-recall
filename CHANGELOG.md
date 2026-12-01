@@ -94,3 +94,7 @@
 - Added image error handling with a Classic splash fallback and a clean unavailable state instead of the browser broken-image icon.
 - Correct answers now wait for the player to press Next before loading another question.
 - Revealed Lore clues now use a bright teal color, bold text and a bordered highlight panel.
+
+### V6.2 - Stronger revealed-clue contrast
+- Revealed Lore clues now receive a dedicated class and explicit bold markup.
+- Added a bright CLUE REVEALED badge, yellow bold clue text, teal border and stronger contrast.
