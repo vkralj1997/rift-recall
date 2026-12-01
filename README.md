@@ -30,3 +30,9 @@ Upload all files to the GitHub repository root. GitHub Pages should deploy from 
 - Added a daily chest, five achievements with token rewards, and progression details in the floating status panel/profile.
 - Fixed live hint quantity refresh after buying a hint. A zero-count hint button is disabled and cannot activate.
 - Preserves V4.3 region/lane data and V4.2 economy/shop/themes.
+
+## V5.2
+- Improved base readability and increased text/control sizing.
+- Added responsive layouts for 720 px and 380 px screens, touch-friendly controls, mobile navigation, compact floating status, and scrollable comparison rows.
+- Champion autocomplete now only shows names beginning with the typed text, limited to 12 results.
+- Added Rift Shop coupon redemption. `Void2027` awards 20,000 shop tokens once per local browser profile. Coupon matching is case-insensitive.
