@@ -32,19 +32,35 @@ function today(){const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}
 function bindChampionAutocomplete(){const input=$('.champion-input'),box=$('.champion-suggestions');if(!input||!box)return;let active=-1;const draw=()=>{box.hidden=false;const q=input.value.trim().toLowerCase();active=-1;if(!q){box.innerHTML='';return}const matches=S.list.filter(c=>c.name.toLowerCase().startsWith(q)).sort((a,b)=>a.name.localeCompare(b.name)).slice(0,12);box.innerHTML=matches.map(c=>`<button type="button" class="champion-suggestion" role="option" data-name="${c.name}"><mark>${c.name.slice(0,q.length)}</mark>${c.name.slice(q.length)}</button>`).join('');$$('.champion-suggestion').forEach(b=>b.onclick=()=>{input.value=b.dataset.name;box.innerHTML='';box.hidden=true;input.blur()})};input.addEventListener('input',draw);input.addEventListener('focus',draw);input.closest('form').addEventListener('submit',()=>{box.innerHTML='';box.hidden=true});input.addEventListener('blur',()=>setTimeout(()=>{box.innerHTML='';box.hidden=true},160));document.addEventListener('pointerdown',e=>{if(!e.target.closest('.answer')){box.innerHTML='';box.hidden=true}});input.addEventListener('keydown',e=>{const opts=$$('.champion-suggestion');if(e.key==='ArrowDown'&&opts.length){e.preventDefault();active=(active+1)%opts.length}else if(e.key==='ArrowUp'&&opts.length){e.preventDefault();active=(active-1+opts.length)%opts.length}else if(e.key==='Enter'&&active>=0){e.preventDefault();input.value=opts[active].dataset.name;box.innerHTML='';box.hidden=true;input.blur();return}else if(e.key==='Escape'){box.innerHTML='';return}else return;opts.forEach((o,i)=>o.classList.toggle('active',i===active));opts[active]?.scrollIntoView({block:'nearest'})})}function champ(v){return S.list.find(c=>norm(c.name)===norm(v))}function clean(h){let d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/\s+/g,' ')}async function detail(c){if(S.detail.has(c.id))return S.detail.get(c.id);let j=await fetch(`https://ddragon.leagueoflegends.com/cdn/${S.patch}/data/en_US/champion/${c.id}.json`).then(r=>r.json()),d=j.data[c.id];S.detail.set(c.id,d);return d}function region(c){return EXTRA[c.id]?.region||'Runeterra'}function lane(c){if(EXTRA[c.id]?.lane)return EXTRA[c.id].lane;const t=c.tags||[];return t.includes('Support')?'Support':t.includes('Marksman')?'Bottom':t.includes('Assassin')||t.includes('Mage')?'Mid':t.includes('Tank')?'Top':'Top'}function range(c){return c.stats.attackrange>=400?'Ranged':'Melee'}function feedback(t,ok){tone(ok?'good':'bad');let f=$('.feedback');f.className=`feedback ${ok?'good':'bad'}`;f.textContent=t}let audioStarted=false,audioContext=null;/* ZVUK, EFEKTI, KURSOR I PRISTUPACNOST */
 function applySettings(){const a=$('#ambientAudio'),st=P.settings;document.body.classList.remove('cursor-modern','cursor-legacy','cursor-system','reduce-motion','focus-mode');document.body.classList.add('cursor-'+st.cursor);if(st.reducedMotion)document.body.classList.add('reduce-motion');if(st.focusMode&&$('#play')&&!$('#play').classList.contains('hidden'))document.body.classList.add('focus-mode');a.volume=Math.max(0,Math.min(1,st.musicVolume/100));if(!st.music){a.pause()}else if(audioStarted){a.play().catch(()=>{})}let exit=$('#focusExit');if(exit)exit.classList.toggle('hidden',!document.body.classList.contains('focus-mode'))}function startAudioAfterGesture(){if(audioStarted)return;audioStarted=true;if(P.settings.music)$('#ambientAudio').play().catch(()=>{});document.removeEventListener('pointerdown',startAudioAfterGesture);document.removeEventListener('keydown',startAudioAfterGesture)}function tone(kind){if(!P.settings.effects)return;try{audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();const o=audioContext.createOscillator(),g=audioContext.createGain(),now=audioContext.currentTime;o.type=kind==='bad'?'sawtooth':'sine';o.frequency.setValueAtTime(kind==='bad'?180:kind==='level'?440:330,now);if(kind!=='bad')o.frequency.exponentialRampToValueAtTime(kind==='level'?880:520,now+.16);g.gain.setValueAtTime(0.0001,now);g.gain.exponentialRampToValueAtTime(Math.max(.001,P.settings.effectsVolume/100*.08),now+.02);g.gain.exponentialRampToValueAtTime(.0001,now+.22);o.connect(g);g.connect(audioContext.destination);o.start(now);o.stop(now+.24)}catch(e){}}function settings(){const st=P.settings;$('#modalTitle').textContent='Settings';$('#modalBody').innerHTML=`<div class="settings-grid"><div class="audio-note">Music starts after the first click because browsers block automatic audio. The included track is original ambient audio, not Riot music.</div><div class="setting-row"><label><strong>Background music</strong><span>Quiet ambient loop</span></label><div class="switch"><input id="musicOn" type="checkbox" ${st.music?'checked':''}><span>On</span></div></div><div class="setting-row"><label><strong>Music volume</strong><span><b id="musicValue">${st.musicVolume}%</b></span></label><input id="musicVolume" type="range" min="0" max="30" value="${st.musicVolume}"></div><div class="setting-row"><label><strong>Sound effects</strong><span>Correct, wrong and level-up sounds</span></label><div class="switch"><input id="effectsOn" type="checkbox" ${st.effects?'checked':''}><span>On</span></div></div><div class="setting-row"><label><strong>Effects volume</strong><span><b id="effectsValue">${st.effectsVolume}%</b></span></label><input id="effectsVolume" type="range" min="0" max="100" value="${st.effectsVolume}"></div><div class="setting-row"><label><strong>Mouse cursor</strong><span>Custom cursors disable automatically on touch devices</span></label><select id="cursorStyle"><option value="modern" ${st.cursor==='modern'?'selected':''}>Modern crystal</option><option value="legacy" ${st.cursor==='legacy'?'selected':''}>Legacy gauntlet</option><option value="system" ${st.cursor==='system'?'selected':''}>System cursor</option></select></div><div class="setting-row"><label><strong>Reduce motion</strong><span>Minimizes animations and transitions</span></label><div class="switch"><input id="reduceMotion" type="checkbox" ${st.reducedMotion?'checked':''}><span>Enabled</span></div></div><div class="setting-row"><label><strong>Focus Mode</strong><span>Hides header/footer while playing</span></label><div class="switch"><input id="focusMode" type="checkbox" ${st.focusMode?'checked':''}><span>Enabled</span></div></div></div>`;$('#modal').showModal();const update=()=>{st.music=$('#musicOn').checked;st.musicVolume=+$('#musicVolume').value;st.effects=$('#effectsOn').checked;st.effectsVolume=+$('#effectsVolume').value;st.cursor=$('#cursorStyle').value;st.reducedMotion=$('#reduceMotion').checked;st.focusMode=$('#focusMode').checked;$('#musicValue').textContent=st.musicVolume+'%';$('#effectsValue').textContent=st.effectsVolume+'%';save();applySettings()};['musicOn','musicVolume','effectsOn','effectsVolume','cursorStyle','reduceMotion','focusMode'].forEach(id=>$('#'+id).addEventListener('input',update))}function setTabAudio(){const a=$('#ambientAudio');if(document.hidden){a.volume=P.settings.musicVolume/100*.25}else a.volume=P.settings.musicVolume/100}async function init(){let v=await fetch('https://ddragon.leagueoflegends.com/api/versions.json').then(r=>r.json());S.patch=v[0];let j=await fetch(`https://ddragon.leagueoflegends.com/cdn/${S.patch}/data/en_US/champion.json`).then(r=>r.json());S.list=Object.values(j.data);$('#champions').innerHTML=S.list.map(c=>`<option value="${c.name}">`).join('');try{Object.assign(EXTRA,await fetch('champion-extra.json').then(r=>r.json()))}catch(e){console.warn('Bundled champion metadata failed to load',e)}$$('[data-mode]').forEach(b=>b.disabled=false);ui()}
 function start(mode){Object.assign(S,{mode,score:0,streak:0,round:0,guesses:[]});$('#score').textContent=0;$('#gain').textContent='Ready';$('#statusGain').textContent='Ready';show('play');statusUI();if(mode.startsWith('classic'))classic();else if(mode==='skin')skin();else if(mode.startsWith('ability'))ability();else if(mode.startsWith('lore'))lore();else quiz(mode)}function rowCell(l,v,c=''){return `<div class="cell ${c}"><small>${l}</small><b>${v}</b></div>`}function classic(){S.target=pick(S.list);S.guesses=[];panel(`<h1>Find the hidden champion</h1><p class="sub">Region and most-played lane use the bundled champion metadata included with this build.</p>${form()}<div class="table"></div>`);addHint('classic');startQuestionTimer();bindChampionAutocomplete();$('.answer').onsubmit=e=>{e.preventDefault();let c=champ(e.target[0].value);if(!c)return feedback('Choose from the list',0);if(S.guesses.includes(c.id))return feedback('Already guessed',0);S.guesses.push(c.id);S.round++;P.answers++;statusUI();let t=S.target,exact=c.id===t.id,eq=(a,b)=>a===b?'exact':'',near=(a,b,n)=>a===b?'exact':Math.abs(a-b)<=n?'near':'',ar=(a,b)=>a===b?'':a<b?' ↑':' ↓';$('.table').insertAdjacentHTML('afterbegin',`<div class="row">${rowCell('Champion',c.name,exact?'exact':'')}${rowCell('Region',region(c),eq(region(c),region(t)))}${rowCell('Most played lane',lane(c),eq(lane(c),lane(t)))}${rowCell('Class',c.tags.join('/'),c.tags.some(x=>t.tags.includes(x))?'near':'')}${rowCell('Resource',c.partype,eq(c.partype,t.partype))}${rowCell('Range',range(c),eq(range(c),range(t)))}${rowCell('Move speed',c.stats.movespeed+ar(c.stats.movespeed,t.stats.movespeed),near(c.stats.movespeed,t.stats.movespeed,10))}${rowCell('Attack range',c.stats.attackrange+ar(c.stats.attackrange,t.stats.attackrange),near(c.stats.attackrange,t.stats.attackrange,50))}</div>`);e.target.reset();if(exact){P.correct++;P.wins++;S.streak++;registerCorrect(S.round,'classic');add(Math.max(100,1100-S.round*100),'Champion found');tokens(2,'Correct guess');gainXP(10);v6NextButton(()=>S.mode==='classicEndless'?classic():finish(1))}else if(S.mode==='classic'&&S.round>=10){feedback(`It was ${t.name}`,0);setTimeout(()=>finish(0),1000)}}}
-// V6.5: chroma varijante se nikada ne prikazuju niti prihvaćaju kao skin.
-function isChromaSkin(skin){
-  const name=String(skin?.name||'').toLowerCase();
-  return name.includes('chroma')||name.includes('chromas');
+// V6.6: uklanja riječ Chroma/Chromas iz svih prikazanih naziva.
+function cleanChromaName(name){
+  return String(name||'')
+    .replace(/\s*[-–—:]?\s*chromas?\b.*$/i,'')
+    .replace(/\bchromas?\b/gi,'')
+    .replace(/\s{2,}/g,' ')
+    .trim();
 }
+
+// Vraća listu stvarnih skinova bez duplikata nakon čišćenja naziva.
 function playableSkins(detailData){
-  return (detailData.skins||[]).filter(skin=>!isChromaSkin(skin));
+  const seen=new Set();
+  return (detailData.skins||[]).filter(skin=>{
+    const cleaned=cleanChromaName(skin.name==='default'?'Classic':skin.name);
+    const key=norm(cleaned);
+    if(!key||seen.has(key))return false;
+    seen.add(key);
+    return true;
+  });
 }
+
+// Vraća samo osnovno ime skina, bez riječi Chroma ili Chromas.
 function displaySkinName(skin){
-  return skin.name==='default'?'Classic':skin.name;
+  const base=skin?.name==='default'?'Classic':skin?.name;
+  return cleanChromaName(base);
 }
+
 function normalizeSkinName(value){
-  return norm(String(value||'').replace(/chroma/gi,''));
+  return norm(cleanChromaName(value));
 }
 
 async function validSkin(){for(let i=0;i<8;i++){let c=pick(S.list),d=await detail(c),sk=pick(playableSkins(d).filter(x=>x.num>0))||playableSkins(d)[0],url=`https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${c.id}_${sk.num}.jpg`,ok=await new Promise(r=>{let im=new Image;im.onload=()=>r(1);im.onerror=()=>r(0);im.src=url});if(ok)return[c,d,sk,url]}}async function skin(){panel(`<h1>Which champion owns this skin?</h1><div class="skin loading"></div>${form()}`);let [c,d,sk,url]=await validSkin();S.target=c;S.skin=sk;addHint('skin');$('.skin').classList.remove('loading');$('.skin').innerHTML=`<img src="${url}">`;let tries=0;function reveal(){
@@ -66,8 +82,8 @@ function showSkinBonus(d,correct){
   $('.answer').remove();
   const allowedSkins=playableSkins(d);
   const suggestions=allowedSkins
-    .map(skin=>({skin,name:displaySkinName(skin)}))
-    .sort((a,b)=>a.name.localeCompare(b.name));
+    .map(skin=>({skin,name:displaySkinName(skin),label:displaySkinName(skin)==='Classic'?`Classic ${d.name}`:`${displaySkinName(skin)} ${d.name}`}))
+    .sort((a,b)=>a.label.localeCompare(b.label));
 
   const feedbackBox=$('.feedback');
   feedbackBox.className='feedback good';
@@ -81,8 +97,8 @@ function showSkinBonus(d,correct){
     const query=input.value.trim().toLowerCase();
     active=-1;
     if(!query){close();return}
-    current=suggestions.filter(item=>item.name.toLowerCase().startsWith(query)).slice(0,12);
-    box.innerHTML=current.map(item=>`<button type="button" class="champion-suggestion skin-suggestion" role="option" data-skin-name="${item.name.replace(/"/g,'&quot;')}"><mark>${item.name.slice(0,query.length)}</mark>${item.name.slice(query.length)}</button>`).join('');
+    current=suggestions.filter(item=>item.label.toLowerCase().includes(query)).slice(0,20);
+    box.innerHTML=current.map(item=>`<button type="button" class="champion-suggestion skin-suggestion" role="option" data-skin-name="${item.label.replace(/"/g,'&quot;')}">${item.label}</button>`).join('');
     box.hidden=!current.length;
     $$('.skin-suggestion').forEach(button=>button.onclick=()=>{input.value=button.dataset.skinName;close();input.focus()});
   };
@@ -112,7 +128,9 @@ function showSkinBonus(d,correct){
     event.preventDefault();
     const typed=normalizeSkinName(input.value);
     if(!typed)return;
-    finishBonus(typed===normalizeSkinName(displaySkinName(correct)));
+    const correctBase=normalizeSkinName(displaySkinName(correct));
+    const correctFull=normalizeSkinName(`${displaySkinName(correct)} ${d.name}`);
+    finishBonus(typed===correctBase||typed===correctFull);
   };
   $('#skipSkinBonus').onclick=()=>{formElement.remove();$('#skipSkinBonus').remove();$('#skinBonusResult').textContent=`Skin was ${displaySkinName(correct)}.`;v6NextButton(()=>finish(1))};
 }
@@ -188,72 +206,7 @@ document.querySelectorAll('img').forEach(v6SafeImage);
 
 // Tekstovi su organizirani po jezicima. Engleski je zadani, a hrvatski/srpski
 // koristi latinicu kako bi isti prijevod bio razumljiv objema publikama.
-const V63_TRANSLATIONS = {
-  hr: {
-    'Games':'Igre','Shop':'Trgovina','Profile':'Profil','Settings':'Postavke',
-    'RUN STATUS':'STATUS IGRE','Mode':'Način','Score':'Bodovi','Streak':'Niz',
-    'Round':'Runda','Level':'Razina','Wallet':'Novčanik','Ready':'Spremno',
-    'LEAGUE KNOWLEDGE ARCADE':'ARKADA LEAGUE ZNANJA','Guess smarter.':'Pogađaj pametnije.',
-    'Build your profile.':'Izgradi svoj profil.','Lore Guess':'Pogodi po priči',
-    'Guess a champion from official lore. Choose a difficulty and keep playing in Endless.':'Pogodi championa iz službene priče. Odaberi težinu i nastavi igrati bez kraja.',
-    'Easy':'Lako','Medium':'Srednje','Hard':'Teško','Skin Reveal':'Otkrivanje skina',
-    'Guess the champion from a cropped skin splash, then identify the exact skin for a bonus.':'Pogodi championa iz izrezanog splash arta, zatim pogodi točan skin za bonus.',
-    'Play':'Igraj','Ability Guess':'Pogodi ability','Rotation, mirroring and grayscale clues. Guess the champion and optional ability.':'Rotacija, zrcaljenje i crno-bijeli tragovi. Pogodi championa i dodatno ability.',
-    'Single':'Jedna igra','Endless':'Beskonačno','Endless Quiz':'Beskonačni kviz',
-    'A survival mix of lore, abilities, regions and champion stats. Three lives, rising difficulty.':'Mješavina priče, abilityja, regija i statistika. Tri života i sve veća težina.',
-    'Start Run':'Započni','Champion Classic':'Champion Classic','Compare region, lane, class, resource, range and stats to find the hidden champion.':'Usporedi regiju, lane, klasu, resurs, domet i statistike kako bi pronašao skrivenog championa.',
-    '10 Guess':'10 pokušaja','Higher or Lower':'Više ili manje','Being rebuilt with a better gameplay loop.':'Ovaj način igre se preuređuje.',
-    'Coming Soon':'Uskoro','Daily Challenge':'Dnevni izazov','A new daily run is being designed.':'Novi dnevni izazov je u izradi.',
-    '← Games':'← Igre','RUN SCORE':'BODOVI','RUN COMPLETE':'IGRA ZAVRŠENA','Well played':'Dobra igra',
-    'Play again':'Igraj ponovno','Back to games':'Natrag na igre','Next':'Dalje','Guess':'Pogodi',
-    'Type champion name':'Upiši ime championa','Create a local profile from Profile. No email required.':'Napravi lokalni profil u izborniku Profil. Email nije potreban.',
-    'Community-made. Not endorsed by Riot Games. Riot Games and associated properties are trademarks of Riot Games, Inc.':'Projekt zajednice. Riot Games ga ne podržava službeno. Riot Games i povezana imovina zaštitni su znakovi tvrtke Riot Games, Inc.'
-  }
-};
-
-// Sprema odabrani jezik i osvježava oznake na tipkama jezika.
-let v63Language = localStorage.getItem('rrLanguage') || 'en';
-function v63SetLanguage(language) {
-  v63Language = language === 'hr' ? 'hr' : 'en';
-  localStorage.setItem('rrLanguage', v63Language);
-  document.documentElement.lang = v63Language;
-  document.querySelectorAll('.lang-button').forEach(button => {
-    const active = button.dataset.lang === v63Language;
-    button.classList.toggle('active', active);
-    button.setAttribute('aria-pressed', String(active));
-  });
-  v63TranslatePage();
-}
-
-// Pamti originalni engleski tekst svakog elementa, pa prebacivanje jezika ne
-// mijenja podatke igre, imena championa ili odgovore.
-function v63TranslatePage() {
-  const dictionary = V63_TRANSLATIONS.hr;
-  document.querySelectorAll('button, h1, h2, p, small, span, footer').forEach(element => {
-    if (element.children.length) return;
-    if (!element.dataset.enText) element.dataset.enText = element.textContent.trim();
-    const english = element.dataset.enText;
-    if (!english) return;
-    const translated = v63Language === 'hr' ? (dictionary[english] || english) : english;
-    if (element.textContent !== translated) element.textContent = translated;
-  });
-  document.querySelectorAll('input[placeholder]').forEach(input => {
-    if (!input.dataset.enPlaceholder) input.dataset.enPlaceholder = input.placeholder;
-    const translatedPlaceholder = v63Language === 'hr'
-      ? (dictionary[input.dataset.enPlaceholder] || input.dataset.enPlaceholder)
-      : input.dataset.enPlaceholder;
-    if (input.placeholder !== translatedPlaceholder) input.placeholder = translatedPlaceholder;
-  });
-}
-
-// Novi paneli nastaju tijekom igre, pa ih prevodimo odmah nakon umetanja.
-const v63LanguageObserver = new MutationObserver(() => v63TranslatePage());
-v63LanguageObserver.observe(document.body, { childList: true, subtree: true });
-document.querySelectorAll('.lang-button').forEach(button => {
-  button.addEventListener('click', () => v63SetLanguage(button.dataset.lang));
-});
-v63SetLanguage(v63Language);
-
+// Aplikacija je trenutno samo na engleskom jeziku.
 // Tab prolazi kroz prijedloge, a Enter potvrđuje označeni prijedlog i šalje
 // odgovor. Shift+Tab ide unatrag. Ovaj capture listener radi prije starog.
 document.addEventListener('keydown', event => {
@@ -284,3 +237,32 @@ document.addEventListener('keydown', event => {
     formElement.requestSubmit();
   }
 }, true);
+
+
+/* ========================================================================== 
+   V6.7 - NAVIGACIJA PREGLEDNIKA
+   Back i Forward sada rade unutar aplikacije dok je igra otvorena.
+   ========================================================================== */
+let v67ApplyingHistory=false;
+const v67OriginalShow=show;
+show=function(pageId){
+  v67OriginalShow(pageId);
+  if(v67ApplyingHistory)return;
+  const current=history.state?.riftPage;
+  if(current!==pageId){
+    const url=pageId==='home' ? location.pathname+location.search : `#${pageId}`;
+    history.pushState({riftPage:pageId},'',url);
+  }
+};
+
+// Početni ekran zamjenjuje početno history stanje, bez dodavanja duplikata.
+if(!history.state?.riftPage){
+  history.replaceState({riftPage:'home'},'',location.pathname+location.search);
+}
+
+window.addEventListener('popstate',event=>{
+  const pageId=event.state?.riftPage||'home';
+  v67ApplyingHistory=true;
+  v67OriginalShow(['home','play','result'].includes(pageId)?pageId:'home');
+  v67ApplyingHistory=false;
+});

@@ -116,3 +116,16 @@
 - Added prefix autocomplete with Tab, Shift+Tab, arrow keys and Enter selection.
 - Increased the initial Skin Reveal zoom from 2.45x to 3.25x so less of the splash is visible at the start.
 - Filtered every skin entry containing Chroma/Chromas from round selection, suggestions and displayed answers.
+
+### V6.6 - Clean skin names
+- Removed the words Chroma and Chromas from every displayed skin name and answer.
+- Skin autocomplete now searches the complete label, including the champion name.
+- Typing a champion name such as Zyra shows all Zyra skin names.
+- Both "Pool Party" and "Pool Party Ziggs" are accepted as the exact-skin answer.
+- Duplicate skin names created by chroma variants are removed from suggestions.
+
+### V6.7 - Browser navigation and English-only UI
+- Fixed browser Back and Forward navigation while entering or leaving a challenge.
+- Added History API state for Home, Play and Result screens without reloading the application.
+- Removed the language flags, translation menu and Croatian/Serbian UI option.
+- The interface is English-only for now.
