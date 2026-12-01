@@ -145,3 +145,11 @@ header nav button:active{
   .grid article button:not(:disabled):hover,
   .grid article button:not(:disabled):focus-visible{transform:none}
 }
+
+/* V6.10 - modal i Skin Reveal bonus bez nepotrebnog skrolanja */
+#close{cursor:pointer!important;border-radius:6px;line-height:1;padding:3px 9px;transition:background .18s ease,color .18s ease,transform .18s ease}
+#close:hover,#close:focus-visible{background:rgba(208,162,71,.16);color:var(--g2);transform:scale(1.06)}
+dialog::backdrop{cursor:pointer}
+dialog{cursor:default}
+.skin-name-bonus{scroll-margin-top:90px}
+/* U Skin Revealu glavna slika ostaje jedina slika; dodatna answer-reveal kartica je uklonjena JS-om. */

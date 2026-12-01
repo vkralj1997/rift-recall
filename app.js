@@ -32,7 +32,7 @@ function today(){const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}
 function bindChampionAutocomplete(){const input=$('.champion-input'),box=$('.champion-suggestions');if(!input||!box)return;let active=-1;const draw=()=>{box.hidden=false;const q=input.value.trim().toLowerCase();active=-1;if(!q){box.innerHTML='';return}const matches=S.list.filter(c=>c.name.toLowerCase().startsWith(q)).sort((a,b)=>a.name.localeCompare(b.name)).slice(0,12);box.innerHTML=matches.map(c=>`<button type="button" class="champion-suggestion" role="option" data-name="${c.name}"><mark>${c.name.slice(0,q.length)}</mark>${c.name.slice(q.length)}</button>`).join('');$$('.champion-suggestion').forEach(b=>b.onclick=()=>{input.value=b.dataset.name;box.innerHTML='';box.hidden=true;input.blur()})};input.addEventListener('input',draw);input.addEventListener('focus',draw);input.closest('form').addEventListener('submit',()=>{box.innerHTML='';box.hidden=true});input.addEventListener('blur',()=>setTimeout(()=>{box.innerHTML='';box.hidden=true},160));document.addEventListener('pointerdown',e=>{if(!e.target.closest('.answer')){box.innerHTML='';box.hidden=true}});input.addEventListener('keydown',e=>{const opts=$$('.champion-suggestion');if(e.key==='ArrowDown'&&opts.length){e.preventDefault();active=(active+1)%opts.length}else if(e.key==='ArrowUp'&&opts.length){e.preventDefault();active=(active-1+opts.length)%opts.length}else if(e.key==='Enter'&&active>=0){e.preventDefault();input.value=opts[active].dataset.name;box.innerHTML='';box.hidden=true;input.blur();return}else if(e.key==='Escape'){box.innerHTML='';return}else return;opts.forEach((o,i)=>o.classList.toggle('active',i===active));opts[active]?.scrollIntoView({block:'nearest'})})}function champ(v){return S.list.find(c=>norm(c.name)===norm(v))}function clean(h){let d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/\s+/g,' ')}async function detail(c){if(S.detail.has(c.id))return S.detail.get(c.id);let j=await fetch(`https://ddragon.leagueoflegends.com/cdn/${S.patch}/data/en_US/champion/${c.id}.json`).then(r=>r.json()),d=j.data[c.id];S.detail.set(c.id,d);return d}function region(c){return EXTRA[c.id]?.region||'Runeterra'}function lane(c){if(EXTRA[c.id]?.lane)return EXTRA[c.id].lane;const t=c.tags||[];return t.includes('Support')?'Support':t.includes('Marksman')?'Bottom':t.includes('Assassin')||t.includes('Mage')?'Mid':t.includes('Tank')?'Top':'Top'}function range(c){return c.stats.attackrange>=400?'Ranged':'Melee'}function feedback(t,ok){tone(ok?'good':'bad');let f=$('.feedback');f.className=`feedback ${ok?'good':'bad'}`;f.textContent=t}let audioStarted=false,audioContext=null;/* ZVUK, EFEKTI, KURSOR I PRISTUPACNOST */
 function applySettings(){const a=$('#ambientAudio'),st=P.settings;document.body.classList.remove('cursor-modern','cursor-legacy','cursor-system','reduce-motion','focus-mode');document.body.classList.add('cursor-'+st.cursor);if(st.reducedMotion)document.body.classList.add('reduce-motion');if(st.focusMode&&$('#play')&&!$('#play').classList.contains('hidden'))document.body.classList.add('focus-mode');a.volume=Math.max(0,Math.min(1,st.musicVolume/100));if(!st.music){a.pause()}else if(audioStarted){a.play().catch(()=>{})}let exit=$('#focusExit');if(exit)exit.classList.toggle('hidden',!document.body.classList.contains('focus-mode'))}function startAudioAfterGesture(){if(audioStarted)return;audioStarted=true;if(P.settings.music)$('#ambientAudio').play().catch(()=>{});document.removeEventListener('pointerdown',startAudioAfterGesture);document.removeEventListener('keydown',startAudioAfterGesture)}function tone(kind){if(!P.settings.effects)return;try{audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();const o=audioContext.createOscillator(),g=audioContext.createGain(),now=audioContext.currentTime;o.type=kind==='bad'?'sawtooth':'sine';o.frequency.setValueAtTime(kind==='bad'?180:kind==='level'?440:330,now);if(kind!=='bad')o.frequency.exponentialRampToValueAtTime(kind==='level'?880:520,now+.16);g.gain.setValueAtTime(0.0001,now);g.gain.exponentialRampToValueAtTime(Math.max(.001,P.settings.effectsVolume/100*.08),now+.02);g.gain.exponentialRampToValueAtTime(.0001,now+.22);o.connect(g);g.connect(audioContext.destination);o.start(now);o.stop(now+.24)}catch(e){}}function settings(){const st=P.settings;$('#modalTitle').textContent='Settings';$('#modalBody').innerHTML=`<div class="settings-grid"><div class="audio-note">Music starts after the first click because browsers block automatic audio. The included track is original ambient audio, not Riot music.</div><div class="setting-row"><label><strong>Background music</strong><span>Quiet ambient loop</span></label><div class="switch"><input id="musicOn" type="checkbox" ${st.music?'checked':''}><span>On</span></div></div><div class="setting-row"><label><strong>Music volume</strong><span><b id="musicValue">${st.musicVolume}%</b></span></label><input id="musicVolume" type="range" min="0" max="30" value="${st.musicVolume}"></div><div class="setting-row"><label><strong>Sound effects</strong><span>Correct, wrong and level-up sounds</span></label><div class="switch"><input id="effectsOn" type="checkbox" ${st.effects?'checked':''}><span>On</span></div></div><div class="setting-row"><label><strong>Effects volume</strong><span><b id="effectsValue">${st.effectsVolume}%</b></span></label><input id="effectsVolume" type="range" min="0" max="100" value="${st.effectsVolume}"></div><div class="setting-row"><label><strong>Mouse cursor</strong><span>Custom cursors disable automatically on touch devices</span></label><select id="cursorStyle"><option value="modern" ${st.cursor==='modern'?'selected':''}>Modern crystal</option><option value="legacy" ${st.cursor==='legacy'?'selected':''}>Legacy gauntlet</option><option value="system" ${st.cursor==='system'?'selected':''}>System cursor</option></select></div><div class="setting-row"><label><strong>Reduce motion</strong><span>Minimizes animations and transitions</span></label><div class="switch"><input id="reduceMotion" type="checkbox" ${st.reducedMotion?'checked':''}><span>Enabled</span></div></div><div class="setting-row"><label><strong>Focus Mode</strong><span>Hides header/footer while playing</span></label><div class="switch"><input id="focusMode" type="checkbox" ${st.focusMode?'checked':''}><span>Enabled</span></div></div></div>`;$('#modal').showModal();const update=()=>{st.music=$('#musicOn').checked;st.musicVolume=+$('#musicVolume').value;st.effects=$('#effectsOn').checked;st.effectsVolume=+$('#effectsVolume').value;st.cursor=$('#cursorStyle').value;st.reducedMotion=$('#reduceMotion').checked;st.focusMode=$('#focusMode').checked;$('#musicValue').textContent=st.musicVolume+'%';$('#effectsValue').textContent=st.effectsVolume+'%';save();applySettings()};['musicOn','musicVolume','effectsOn','effectsVolume','cursorStyle','reduceMotion','focusMode'].forEach(id=>$('#'+id).addEventListener('input',update))}function setTabAudio(){const a=$('#ambientAudio');if(document.hidden){a.volume=P.settings.musicVolume/100*.25}else a.volume=P.settings.musicVolume/100}async function init(){let v=await fetch('https://ddragon.leagueoflegends.com/api/versions.json').then(r=>r.json());S.patch=v[0];let j=await fetch(`https://ddragon.leagueoflegends.com/cdn/${S.patch}/data/en_US/champion.json`).then(r=>r.json());S.list=Object.values(j.data);$('#champions').innerHTML=S.list.map(c=>`<option value="${c.name}">`).join('');try{Object.assign(EXTRA,await fetch('champion-extra.json').then(r=>r.json()))}catch(e){console.warn('Bundled champion metadata failed to load',e)}$$('[data-mode]').forEach(b=>b.disabled=false);ui()}
 function start(mode){Object.assign(S,{mode,score:0,streak:0,round:0,guesses:[]});$('#score').textContent=0;$('#gain').textContent='Ready';$('#statusGain').textContent='Ready';show('play');statusUI();if(mode.startsWith('classic'))classic();else if(mode==='skin')skin();else if(mode.startsWith('ability'))ability();else if(mode.startsWith('lore'))lore();else quiz(mode)}function rowCell(l,v,c=''){return `<div class="cell ${c}"><small>${l}</small><b>${v}</b></div>`}function classic(){S.target=pick(S.list);S.guesses=[];panel(`<h1>Find the hidden champion</h1><p class="sub">Region and most-played lane use the bundled champion metadata included with this build.</p>${form()}<div class="table"></div>`);addHint('classic');startQuestionTimer();bindChampionAutocomplete();$('.answer').onsubmit=e=>{e.preventDefault();let c=champ(e.target[0].value);if(!c)return feedback('Choose from the list',0);if(S.guesses.includes(c.id))return feedback('Already guessed',0);S.guesses.push(c.id);S.round++;P.answers++;statusUI();let t=S.target,exact=c.id===t.id,eq=(a,b)=>a===b?'exact':'',near=(a,b,n)=>a===b?'exact':Math.abs(a-b)<=n?'near':'',ar=(a,b)=>a===b?'':a<b?' ↑':' ↓';$('.table').insertAdjacentHTML('afterbegin',`<div class="row">${rowCell('Champion',c.name,exact?'exact':'')}${rowCell('Region',region(c),eq(region(c),region(t)))}${rowCell('Most played lane',lane(c),eq(lane(c),lane(t)))}${rowCell('Class',c.tags.join('/'),c.tags.some(x=>t.tags.includes(x))?'near':'')}${rowCell('Resource',c.partype,eq(c.partype,t.partype))}${rowCell('Range',range(c),eq(range(c),range(t)))}${rowCell('Move speed',c.stats.movespeed+ar(c.stats.movespeed,t.stats.movespeed),near(c.stats.movespeed,t.stats.movespeed,10))}${rowCell('Attack range',c.stats.attackrange+ar(c.stats.attackrange,t.stats.attackrange),near(c.stats.attackrange,t.stats.attackrange,50))}</div>`);e.target.reset();if(exact){P.correct++;P.wins++;S.streak++;registerCorrect(S.round,'classic');add(Math.max(100,1100-S.round*100),'Champion found');tokens(2,'Correct guess');gainXP(10);v6NextButton(()=>S.mode==='classicEndless'?classic():finish(1))}else if(S.mode==='classic'&&S.round>=10){feedback(`It was ${t.name}`,0);setTimeout(()=>finish(0),1000)}}}
-// V6.6: uklanja riječ Chroma/Chromas iz svih prikazanih naziva.
+// V6.10: koristi samo osnovne skinove. Chroma varijante se ne nude kao odgovori.
 function cleanChromaName(name){
   return String(name||'')
     .replace(/\s*[-–—:]?\s*chromas?\b.*$/i,'')
@@ -41,19 +41,6 @@ function cleanChromaName(name){
     .trim();
 }
 
-// Vraća listu stvarnih skinova bez duplikata nakon čišćenja naziva.
-function playableSkins(detailData){
-  const seen=new Set();
-  return (detailData.skins||[]).filter(skin=>{
-    const cleaned=cleanChromaName(skin.name==='default'?'Classic':skin.name);
-    const key=norm(cleaned);
-    if(!key||seen.has(key))return false;
-    seen.add(key);
-    return true;
-  });
-}
-
-// Vraća samo osnovno ime skina, bez riječi Chroma ili Chromas.
 function displaySkinName(skin){
   const base=skin?.name==='default'?'Classic':skin?.name;
   return cleanChromaName(base);
@@ -61,6 +48,19 @@ function displaySkinName(skin){
 
 function normalizeSkinName(value){
   return norm(cleanChromaName(value));
+}
+
+function playableSkins(detailData){
+  const seen=new Set();
+  return (detailData.skins||[]).filter(skin=>{
+    const name=displaySkinName(skin);
+    const key=norm(name);
+    if(!key||seen.has(key))return false;
+    // Data Dragonov "chromas" flag znači da osnovni skin ima chroma varijante,
+    // ali sam zapis je i dalje standardni parent skin te ga zadržavamo samo jednom.
+    seen.add(key);
+    return true;
+  });
 }
 
 async function validSkin(){for(let i=0;i<8;i++){let c=pick(S.list),d=await detail(c),sk=pick(playableSkins(d).filter(x=>x.num>0))||playableSkins(d)[0],url=`https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${c.id}_${sk.num}.jpg`,ok=await new Promise(r=>{let im=new Image;im.onload=()=>r(1);im.onerror=()=>r(0);im.src=url});if(ok)return[c,d,sk,url]}}async function skin(){panel(`<h1>Which champion owns this skin?</h1><div class="skin loading"></div>${form()}`);let [c,d,sk,url]=await validSkin();S.target=c;S.skin=sk;addHint('skin');$('.skin').classList.remove('loading');$('.skin').innerHTML=`<img src="${url}">`;let tries=0;function reveal(){
@@ -80,6 +80,8 @@ async function validSkin(){for(let i=0;i<8;i++){let c=pick(S.list),d=await detai
 }reveal();startQuestionTimer();bindChampionAutocomplete();$('.answer').onsubmit=e=>{e.preventDefault();let g=champ(e.target[0].value);if(!g)return feedback('Choose from list',0);P.answers++;tries++;S.round=tries;statusUI();if(g.id===c.id){P.correct++;registerCorrect(tries,'skin');add(400,'Champion correct');tokens(2,'Correct guess');gainXP(10);$('.skin img').style='';showSkinBonus(d,sk)}else{e.target.reset();reveal();feedback('Not this champion',0);if(tries>=6){feedback(`It was ${c.name}`,0);setTimeout(()=>finish(0),900)}}}}
 function showSkinBonus(d,correct){
   $('.answer').remove();
+  $('#useHint')?.remove();
+  $('.answer-reveal')?.remove();
   const allowedSkins=playableSkins(d);
   const suggestions=allowedSkins
     .map(skin=>({skin,name:displaySkinName(skin),label:displaySkinName(skin)==='Classic'?`Classic ${d.name}`:`${displaySkinName(skin)} ${d.name}`}))
@@ -161,7 +163,7 @@ const v6OldInit=init;init=async function(){await v6OldInit();v6StartBackground()
 // Start the V6 background after the original asynchronous bootstrap has loaded Data Dragon.
 (function waitForV6Data(){if(S.list.length){v6StartBackground()}else setTimeout(waitForV6Data,250)})();
 // Add the random solved-champion skin card to the existing Classic, Skin and Ability modes too.
-const v6OldRegisterCorrect=registerCorrect;registerCorrect=function(tries,game){const result=v6OldRegisterCorrect(tries,game);if(S.target&&['classic','skin','ability'].includes(game))v6RevealChampion(S.target);return result};
+const v6OldRegisterCorrect=registerCorrect;registerCorrect=function(tries,game){const result=v6OldRegisterCorrect(tries,game);if(S.target&&['classic','ability'].includes(game))v6RevealChampion(S.target);return result};
 
 
 /* V6.1 reliable images, manual Next flow and highlighted clues */
@@ -266,3 +268,30 @@ window.addEventListener('popstate',event=>{
   v67OriginalShow(['home','play','result'].includes(pageId)?pageId:'home');
   v67ApplyingHistory=false;
 });
+
+
+/* ========================================================================== 
+   V6.10 - MODAL, KURSOR I SKIN REVEAL UX
+   ========================================================================== */
+function closeRiftModal(){
+  const modal=$('#modal');
+  if(modal?.open)modal.close();
+  requestAnimationFrame(applySettings);
+}
+
+// X uvijek zatvara prozor bez promjene odabranog kursora.
+$('#close').onclick=closeRiftModal;
+
+// Klik samo na tamni backdrop zatvara modal. Klik unutar sadržaja ostaje aktivan.
+$('#modal').addEventListener('pointerdown',event=>{
+  const rect=event.currentTarget.getBoundingClientRect();
+  const inside=event.clientX>=rect.left&&event.clientX<=rect.right&&event.clientY>=rect.top&&event.clientY<=rect.bottom;
+  if(!inside)closeRiftModal();
+});
+
+// Native Escape zatvara dialog; nakon zatvaranja ponovno primijeni spremljeni kursor.
+$('#modal').addEventListener('cancel',event=>{
+  event.preventDefault();
+  closeRiftModal();
+});
+$('#modal').addEventListener('close',()=>requestAnimationFrame(applySettings));

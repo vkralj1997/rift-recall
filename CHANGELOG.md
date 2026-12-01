@@ -140,3 +140,10 @@
 - Added a subtle light sweep, glow and lift effect without changing layout.
 - Disabled Coming Soon buttons remain muted and do not animate.
 - Reduced Motion disables movement and transitions.
+
+### V6.10 - Modal closing and cleaner Skin Reveal
+- Fixed the Profile/Shop/Settings close button so closing a modal reapplies the saved cursor.
+- Added click-outside/backdrop closing and reliable Escape closing for modal windows.
+- Removed the extra random champion skin card from Skin Reveal after the champion is guessed.
+- Removed the now-useless hint button from the exact-skin bonus step, keeping the input and Next flow close together.
+- Skin autocomplete now keeps only one standard parent skin label and never offers chroma variants as separate answers.
