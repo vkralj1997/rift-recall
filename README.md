@@ -20,3 +20,13 @@ Upload all files to the GitHub repository root. GitHub Pages should deploy from 
 - Ashe is Freljord / Bottom.
 - Curated region and primary-lane mappings are included, with deterministic role fallback for future champions so `Unknown` is not shown.
 - Includes all V4.2 features: 2 tokens per correct main guess, +1 optional bonus token, 25-token hints, designs for 500/3,000/10,000 tokens, local profile/shop, endless modes, and floating status panel.
+
+## V5
+- Added Short Lore Guess in Single and Endless modes.
+- Higher or Lower and the old Endless Quiz are visibly marked Coming Soon and cannot start.
+- Added XP and profile levels. Correct main answers give 10 XP; optional bonuses and first-try lore bonuses give 5 XP.
+- XP needed per level starts at 100 and increases by 25 each level.
+- Every level-up awards one hint plus an increasing token reward: `5 + (new level × 2)` tokens.
+- Added a daily chest, five achievements with token rewards, and progression details in the floating status panel/profile.
+- Fixed live hint quantity refresh after buying a hint. A zero-count hint button is disabled and cannot activate.
+- Preserves V4.3 region/lane data and V4.2 economy/shop/themes.
