@@ -89,3 +89,8 @@
 - Added slowly moving, semi-transparent random champion splash-art backgrounds.
 - Added a random skin splash reveal card after correct answers and quiz answers.
 - Reduced the main Skin Reveal image size and improved mobile scaling.
+
+### V6.1 - Reliable images and manual Next
+- Added image error handling with a Classic splash fallback and a clean unavailable state instead of the browser broken-image icon.
+- Correct answers now wait for the player to press Next before loading another question.
+- Revealed Lore clues now use a bright teal color, bold text and a bordered highlight panel.
